@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Celine 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #fff1c1, #d9f2ff);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh) scale(1); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Card */
+.card {
+    background: #ffffffdd;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    max-width: 420px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #ff6f91;
+    font-size: 38px;
+}
+
+p {
+    color: #555;
+    font-size: 18px;
+}
+
+.buttons {
+    position: relative;
+    height: 100px;
+    margin-top: 30px;
+}
+
+button {
+    padding: 14px 34px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff8fab;
+    color: white;
+}
+
+#yesBtn:hover {
+    background: #ff6f91;
+    transform: scale(1.08);
+}
+
+#noBtn {
+    background: #eee;
+    color: #666;
+    position: absolute;
+}
+
+.countdown {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #777;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Kiss screen */
+.kiss {
+    font-size: 60px;
+    animation: pop 1s infinite alternate;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: pink;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh) rotate(0); }
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💖","💕","💘","💞","💓"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="card" id="questionCard">
+    <h1>Celine 💕</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 🥰</button>
+        <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<div class="card hidden" id="yayCard">
+    <h1>YAAAY 💖</h1>
+    <p id="loveText"></p>
+</div>
+
+<div class="card hidden" id="kissCard">
+    <div class="kiss">😘💋</div>
+    <p>Come here… that was a yes 😌</p>
+    <p><strong>— Love, Reagan 💖</strong></p>
+</div>
+
+<audio id="loveSong" loop>
+    <source src="kuja-utanipata-msaki.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const questionCard = document.getElementById("questionCard");
+const yayCard = document.getElementById("yayCard");
+const kissCard = document.getElementById("kissCard");
+const loveText = document.getElementById("loveText");
+const song = document.getElementById("loveSong");
+
+// NO button runs away
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 260 + "px";
+    noBtn.style.top = Math.random() * 70 + "px";
+});
+
+// YES clicked
+yesBtn.addEventListener("click", () => {
+    questionCard.classList.add("hidden");
+    yayCard.classList.remove("hidden");
+    song.play();
+    confetti();
+    typeText(
+      "You just made me the happiest person alive 💕 " +
+      "I can’t wait to spend Valentine’s Day with you, Celine 😘"
+    );
+
+    setTimeout(() => {
+        yayCard.classList.add("hidden");
+        kissCard.classList.remove("hidden");
+    }, 6000);
+});
+
+// Typewriter effect
+function typeText(text) {
+    let i = 0;
+    loveText.innerHTML = "";
+    const interval = setInterval(() => {
+        loveText.innerHTML += text.charAt(i);
+        i++;
+        if (i === text.length) clearInterval(interval);
+    }, 50);
+}
+
+// Countdown
+const countdownEl = document.getElementById("countdown");
+const valentines = new Date("Feb 14, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = valentines - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    countdownEl.innerHTML = `⏳ ${days} days & ${hours} hours to Valentine’s Day`;
+}, 1000);
+
+// Confetti
+function confetti() {
+    for (let i = 0; i < 80; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = ["#ff8fab","#ffd6e8","#fff1c1","#d9f2ff"][Math.floor(Math.random()*4)];
+        c.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
